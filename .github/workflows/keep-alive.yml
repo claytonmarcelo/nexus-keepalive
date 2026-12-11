@@ -1,7 +1,7 @@
 name: keep-alive
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2-59/5 * * * *'
   workflow_dispatch:
 jobs:
   ping:
@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Ping Nexus Control API
         run: curl -fsS --retry 3 --retry-delay 10 --max-time 120 https://nexus-control-api-va.onrender.com/api/health
-      - name: Ping Nexus Field API
-        run: curl -fsS --max-time 60 https://nexus-field-api.vercel.app/ || true
+      - name: Ping Nexus Field
+        run: curl -fsS --max-time 60 -o /dev/null https://nexus-field-inky.vercel.app/ || true
       - name: Ping Nexus Business Manager
         run: curl -fsS --max-time 60 -o /dev/null https://nexus-business-manager.vercel.app/ || true
